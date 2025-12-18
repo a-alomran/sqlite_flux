@@ -76,6 +76,12 @@ target_include_directories(sqlite_flux
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.16")
+    target_precompile_headers(sqlite_flux PRIVATE
+        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/sqlite_flux_pch.h>"
+    )
+endif()
+
 target_link_libraries(sqlite_flux
     PUBLIC
         SQLite::SQLite3
